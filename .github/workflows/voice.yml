@@ -51,16 +51,17 @@ jobs:
       - name: Install torch (CPU) and XTTS
         run: |
           python -m pip install --upgrade pip
-          # coqui-tts pins transformers>=4.57, which needs a recent torch; let pip
-          # choose the newest consistent CPU pair rather than pinning an old torch.
-          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          # [codec] pulls torchcodec, which torch>=2.9 requires for audio I/O.
-          pip install "coqui-tts[codec]"
+          # torchaudio only requires torchcodec from torch 2.9, and torchcodec needs
+          # FFmpeg 7 (Ubuntu 24.04 ships FFmpeg 6), so pin torch 2.8: it is new enough
+          # for transformers>=4.57 but still loads audio natively, no torchcodec.
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          # coqui-tts needs transformers>=4.57; pin the 4.57 line so the newest
+          # transformers does not outrun torch 2.8.
+          pip install coqui-tts "transformers==4.57.6"
           # coqui-tts does not declare all of its runtime deps; six and inflect are
           # the usual missing ones at import time.
           pip install six inflect
           python -c "import torch, transformers; print('torch', torch.__version__, '| transformers', transformers.__version__)"
-          python -c "import torchcodec; print('torchcodec', torchcodec.__version__)" 2>&1 || echo "torchcodec check failed (see above)"
       - name: Prepare reference
         env:
           KEY: ${{ secrets.VOICE_REF_KEY }}
