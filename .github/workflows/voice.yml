@@ -30,6 +30,9 @@ on:
       max_chars:
         description: "Only narrate the first N chars (0 = whole script; ~250 for a quick test)"
         default: "0"
+      speed:
+        description: "Pitch-preserving speed-up (XTTS is ~129 wpm; ~1.25 targets 188)"
+        default: "1.0"
 
 permissions:
   contents: read
@@ -87,12 +90,13 @@ jobs:
           ENGINE: ${{ inputs.engine }}
           LANG: ${{ inputs.language }}
           MAXC: ${{ inputs.max_chars }}
+          SPEED: ${{ inputs.speed }}
         run: |
           mkdir -p out
           python scripts/tts_clone.py \
             --script "projects/$PROJECT/script.txt" \
             --ref "$REF" --out out/narration.wav \
-            --engine "$ENGINE" --language "$LANG" --max-chars "$MAXC"
+            --engine "$ENGINE" --language "$LANG" --max-chars "$MAXC" --speed "$SPEED"
       - name: Show result
         run: |
           ls -lh out/narration.wav

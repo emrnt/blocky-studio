@@ -16,6 +16,7 @@ Use OpenVoice (MIT) instead if the videos are monetised.
 import argparse
 import os
 import re
+import subprocess
 import tempfile
 import wave
 
@@ -82,6 +83,28 @@ def concat_wavs(paths: list[str], out: str, gap_ms: int = 280) -> None:
     print(f"wrote {out}  (~{total:.1f}s)")
 
 
+def time_compress(path: str, speed: float) -> None:
+    """Speed the whole file up without changing pitch (FFmpeg atempo, chained if needed).
+
+    XTTS narrates slower than the reference (~129 wpm vs 188), so a speed around 1.2-1.3
+    brings pace and pauses to target. Run align.py again afterwards.
+    """
+    if abs(speed - 1.0) < 1e-3:
+        return
+    factors, s = [], speed
+    while s > 2.0:  # atempo accepts 0.5-2.0 per stage
+        factors.append(2.0); s /= 2.0
+    while s < 0.5:
+        factors.append(0.5); s /= 0.5
+    factors.append(s)
+    chain = ",".join(f"atempo={f:g}" for f in factors)
+    tmp = path + ".speed.wav"
+    subprocess.run(["ffmpeg", "-hide_banner", "-y", "-i", path, "-filter:a", chain, tmp], check=True)
+    os.replace(tmp, path)
+    with wave.open(path) as w:
+        print(f"speed x{speed:g} ({chain}) -> {w.getnframes() / w.getframerate():.1f}s")
+
+
 def synth_xtts(chunks: list[str], ref: str, language: str, tmp: str) -> list[str]:
     from TTS.api import TTS
 
@@ -106,6 +129,7 @@ def main() -> None:
     ap.add_argument("--language", default="en")
     ap.add_argument("--max-chars", type=int, default=0, help="0 = whole script (use small N for a test)")
     ap.add_argument("--ref-seconds", type=float, default=15.0)
+    ap.add_argument("--speed", type=float, default=1.0, help="pitch-preserving speed-up (XTTS is ~129 wpm; ~1.25 targets 188)")
     a = ap.parse_args()
 
     if not os.path.exists(a.ref):
@@ -119,6 +143,7 @@ def main() -> None:
     tmp = tempfile.mkdtemp(prefix="tts-")
     paths = synth_xtts(chunks, ref, a.language, tmp)
     concat_wavs(paths, a.out)
+    time_compress(a.out, a.speed)
 
 
 if __name__ == "__main__":
