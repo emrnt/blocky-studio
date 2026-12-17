@@ -1,0 +1,83 @@
+# Clone a voice and narrate the script on a CPU runner (no GPU on the runner).
+#
+# Free on a public repo. Generate with:
+#   gh workflow run voice.yml -f project=rain-knows -f ref=voice/ref.wav
+# then download:  gh run download --name narration -D out/voice
+#
+# NOTE: `ref` is the reference clip used to clone the voice. If it is a recording
+# of your own voice, do not store it in this public repo in the clear.
+name: Clone voice
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project under projects/ (its script.txt is narrated)"
+        required: true
+        default: rain-knows
+      ref:
+        description: "Reference voice clip, 10-30 s (wav preferred)"
+        required: true
+        default: voice/ref.wav
+      engine:
+        description: "Cloner engine"
+        type: choice
+        options: [xtts]
+        default: xtts
+      language:
+        description: "Language code"
+        default: en
+      max_chars:
+        description: "Only narrate the first N chars (0 = whole script; ~250 for a quick test)"
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  tts:
+    name: Clone + narrate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: System libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libsndfile1 espeak-ng
+      - name: Install torch (CPU) and XTTS
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install coqui-tts
+      - name: Generate narration
+        env:
+          COQUI_TOS_AGREED: "1"
+          HF_HOME: ${{ github.workspace }}/.hf
+          PROJECT: ${{ inputs.project }}
+          REF: ${{ inputs.ref }}
+          ENGINE: ${{ inputs.engine }}
+          LANG: ${{ inputs.language }}
+          MAXC: ${{ inputs.max_chars }}
+        run: |
+          mkdir -p out
+          python scripts/tts_clone.py \
+            --script "projects/$PROJECT/script.txt" \
+            --ref "$REF" --out out/narration.wav \
+            --engine "$ENGINE" --language "$LANG" --max-chars "$MAXC"
+      - name: Show result
+        run: |
+          ls -lh out/narration.wav
+          python - <<'PY'
+          import wave
+          w = wave.open("out/narration.wav")
+          print(f"{w.getnframes()/w.getframerate():.1f}s, {w.getframerate()} Hz, {w.getnchannels()} ch")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration
+          path: out/narration.wav
+          retention-days: 14
