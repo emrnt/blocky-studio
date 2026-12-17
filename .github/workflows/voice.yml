@@ -53,6 +53,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install coqui-tts
+          # coqui-tts does not declare all of its runtime deps; six and inflect are
+          # the usual missing ones at import time.
+          pip install six inflect
       - name: Prepare reference
         env:
           KEY: ${{ secrets.VOICE_REF_KEY }}
