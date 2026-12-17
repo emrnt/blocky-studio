@@ -20,6 +20,11 @@ From the cloned voice (2026-12-17, `rain-knows` re-narrated with XTTS-v2 on free
 - **Tightening is not enough; pitch-preserving speed hits the target.** After tightening, `atempo=1.23` (or
   `tts_clone.py --speed 1.23`, which the voice workflow exposes as `-f speed=1.23`) gave 131.2 s / **190 wpm** /
   0.38 s pauses — `voice_check` clean, picture 3,954 frames = 2:12, matching the original length (run 50067895622).
+- **Many overlapping looping layers read as "noise" even at the per-layer default.** With 68 rain/fire layers
+  (~30 rain, 27 fire, 9 crowd) the bed+fx sat only ~7 dB under the voice in the gaps (`-18.9` dBFS) and the user
+  called it noisy. `mix_audio.py` now takes `--layer-db`; using `--bed-db 13 --layer-db 26` put the gaps at
+  `-24.8` dBFS. When a story has many background layers, quiet them (raise `--layer-db`) instead of trusting the
+  7 dB default measured on the single-layer reference.
 - **The reference clip is cloning material: keep it out of the repo.** Store `voice/ref.wav.enc`
   (openssl aes-256-cbc) and set the key as the `VOICE_REF_KEY` secret; `voice/*.wav` is git-ignored. Only clone
   a voice you have the right to use.
