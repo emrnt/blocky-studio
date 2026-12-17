@@ -25,15 +25,27 @@ CPU runner and uploads the finished `narration.wav`.
    gh run download --name narration -D out/voice
    ```
 
-4. Feed it back into the normal pipeline:
+4. Feed it back into the normal pipeline. Generated voices come out **slow with long
+   pauses**, so check and tighten before building (the skill's rule): align, check, and
+   if the median pause is well over 0.36 s run `tighten_pauses.py` (removes silence only),
+   then align again on the tightened file.
 
    ```
    cp out/voice/narration.wav projects/<project>/audio/narration.wav
-   .venv/bin/python scripts/align.py projects/<project>/audio/narration.wav projects/<project>/words.json
+   .venv/bin/python scripts/align.py       projects/<project>/audio/narration.wav projects/<project>/script.txt projects/<project>/words.json
+   .venv/bin/python scripts/voice_check.py projects/<project>/audio/narration.wav projects/<project>/words.json
+   .venv/bin/python scripts/tighten_pauses.py projects/<project>/audio/narration.wav \
+       projects/<project>/words.json out/voice/narration_tight.wav      # if pauses are long
+   cp out/voice/narration_tight.wav projects/<project>/audio/narration.wav
+   .venv/bin/python scripts/align.py       projects/<project>/audio/narration.wav projects/<project>/script.txt projects/<project>/words.json
    npx tsx scripts/build-video.ts projects/<project>
-   .venv/bin/python scripts/mix_audio.py projects/<project>/audio/narration.wav \
-       projects/<project>/words.json public/audio/<project>.wav --sounds projects/<project>/sounds.json
+   .venv/bin/python scripts/mix_audio.py   projects/<project>/audio/narration.wav \
+       projects/<project>/words.json public/audio/<project>.wav --sounds projects/<project>/sounds.json --sfx-dir sfx
+   # commit "render.json" = final.json + "scale": 1, then cloud-render
    ```
+
+   `render.json` (committed) is exactly `final.json` plus `"scale": 1`; `final.json`
+   itself is git-ignored.
 
 ## Known-good runner versions (why the workflow pins them)
 

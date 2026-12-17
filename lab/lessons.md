@@ -7,6 +7,22 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From the cloned voice (2026-12-17, `rain-knows` re-narrated with XTTS-v2 on free GitHub Actions):
+- **A voice can be cloned on the CPU runner with no GPU.** `.github/workflows/voice.yml` +
+  `scripts/tts_clone.py` (XTTS-v2). Trigger `gh workflow run voice.yml -f project=<name> -f max_chars=0`,
+  fetch `gh run download --name narration -D out/voice`. Evidence: run 50057223748, 64 sentences -> 193.7 s at 24 kHz.
+- **The exact package set matters** (coqui-tts metadata is loose): torch/torchaudio **2.8.0** (torchaudio >=2.9
+  needs torchcodec, which needs FFmpeg 7; the runner has FFmpeg 6), transformers **4.57.6**, plus `six` and `inflect`.
+  Recorded in `voice/README.md`; installs take ~2 min, generation ~5-7 min.
+- **XTTS is ~129 wpm with 0.88 s median pauses** — much slower than the 188 wpm / 0.36 s target. Always run
+  `voice_check.py`, then `tighten_pauses.py` (silence only), then `align.py` again. Evidence: 193.7 s -> 161.4 s,
+  median pause 0.88 -> 0.48 s, loudest removed sample -48.7 dBFS (no speech lost).
+- **The reference clip is cloning material: keep it out of the repo.** Store `voice/ref.wav.enc`
+  (openssl aes-256-cbc) and set the key as the `VOICE_REF_KEY` secret; `voice/*.wav` is git-ignored. Only clone
+  a voice you have the right to use.
+- **Swapping the voice means rebuilding, not just replacing the wav:** `align.py` (needs `<wav> <script.txt> <out>`,
+  three args) feeds `words.json` -> `build-video.ts` -> `final.json`; `render.json` is `final.json` + `"scale": 1`.
+
 From the cloud render (2026-12-17, `rain-knows` finished 9 min 52 s on free GitHub Actions):
 - **`.github/workflows/render.yml` renders the video on GitHub, not this machine.** Run it with
   `gh workflow run render.yml -f project=<name> -f chunks=20`, then `gh run download --name <name>-video -D out/cloud`.
