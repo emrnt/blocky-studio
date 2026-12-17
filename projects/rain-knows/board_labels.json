@@ -1,0 +1,802 @@
+[
+ {
+  "n": 1,
+  "id": "01_world",
+  "t": 0,
+  "dur": 0.93,
+  "line": "In this world,",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, whip-in, push-in 38 %"
+ },
+ {
+  "n": 2,
+  "id": "02_rainfalls",
+  "t": 0.93,
+  "dur": 0.9,
+  "line": "rain only falls on",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 3,
+  "id": "03_rainfalls",
+  "t": 1.83,
+  "dur": 1.97,
+  "line": "whoever has done something wrong.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 4,
+  "id": "04_lie",
+  "t": 3.8,
+  "dur": 1.63,
+  "line": "You see, a kid who tells a",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 5,
+  "id": "05_lie",
+  "t": 5.43,
+  "dur": 2.23,
+  "line": "lie gets a small cloud over their head.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 6,
+  "id": "06_steal",
+  "t": 7.67,
+  "dur": 2.8,
+  "line": "A kid who steals a sweet walks home soaked.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 7,
+  "id": "07_dry",
+  "t": 10.47,
+  "dur": 2.13,
+  "line": "Everyone else stays dry all year.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 8,
+  "id": "08_rule",
+  "t": 12.6,
+  "dur": 1.57,
+  "line": "And there's only one rule.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 9,
+  "id": "09_never",
+  "t": 14.17,
+  "dur": 1.37,
+  "line": "Never stand beside someone",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 10,
+  "id": "10_never",
+  "t": 15.53,
+  "dur": 1.33,
+  "line": "the rain has picked.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 11,
+  "id": "11_dryclean",
+  "t": 16.87,
+  "dur": 1.8,
+  "line": "If you are dry, you are clean.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 12,
+  "id": "12_weird",
+  "t": 18.67,
+  "dur": 1.7,
+  "line": "But here's the weird part.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, whip-in, push-in 32 %"
+ },
+ {
+  "n": 13,
+  "id": "13_mayor",
+  "t": 20.37,
+  "dur": 2.37,
+  "line": "The mayor has never once been rained on.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 14,
+  "id": "14_notadrop",
+  "t": 22.73,
+  "dur": 1.13,
+  "line": "Not one drop.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up"
+ },
+ {
+  "n": 15,
+  "id": "15_garden",
+  "t": 23.87,
+  "dur": 2.03,
+  "line": "His garden is the driest in town.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 27 %"
+ },
+ {
+  "n": 16,
+  "id": "16_me",
+  "t": 25.9,
+  "dur": 1.87,
+  "line": "Call me the kid under the cloud.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 17,
+  "id": "17_loves",
+  "t": 27.77,
+  "dur": 1.27,
+  "line": "I am the one the rain loves.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 18,
+  "id": "18_everywhere",
+  "t": 29.03,
+  "dur": 1.97,
+  "line": "It finds me everywhere.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 19,
+  "id": "19_school",
+  "t": 31,
+  "dur": 0.9,
+  "line": "At school.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 20,
+  "id": "20_bed",
+  "t": 31.9,
+  "dur": 0.7,
+  "line": "In bed.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 21,
+  "id": "21_indoors",
+  "t": 32.6,
+  "dur": 1.23,
+  "line": "Even indoors, a little",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 22,
+  "id": "22_indoors",
+  "t": 33.83,
+  "dur": 1.5,
+  "line": "rain falls on my pillow.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 23,
+  "id": "23_notmine",
+  "t": 35.33,
+  "dur": 1.77,
+  "line": "And most of it is not mine.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 24,
+  "id": "24_clock",
+  "t": 37.1,
+  "dur": 1.17,
+  "line": "My little brother Jeb broke",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 25,
+  "id": "25_clock",
+  "t": 38.27,
+  "dur": 1.9,
+  "line": "the town clock last spring.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 26,
+  "id": "26_saidme",
+  "t": 40.17,
+  "dur": 1.2,
+  "line": "I said it was me.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 27,
+  "id": "27_window",
+  "t": 41.37,
+  "dur": 1.57,
+  "line": "He cracked Nana's window.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 29 %"
+ },
+ {
+  "n": 28,
+  "id": "28_saidmetoo",
+  "t": 42.93,
+  "dur": 1.43,
+  "line": "I said it was me too.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 29,
+  "id": "29_soggy",
+  "t": 44.37,
+  "dur": 1.87,
+  "line": "So everyone calls me Soggy.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 30,
+  "id": "30_adaleads",
+  "t": 46.23,
+  "dur": 1,
+  "line": "Ada leads it, and",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 31,
+  "id": "31_adaleads",
+  "t": 47.23,
+  "dur": 2.03,
+  "line": "she makes sure everybody knows.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium"
+ },
+ {
+  "n": 32,
+  "id": "32_dad",
+  "t": 49.27,
+  "dur": 1.87,
+  "line": "Dad always says one thing.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 33,
+  "id": "33_keepsake",
+  "t": 51.13,
+  "dur": 1.1,
+  "line": "Rain lands on the ones",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 34,
+  "id": "34_keepsake",
+  "t": 52.23,
+  "dur": 2.13,
+  "line": "who carry things for other people.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium"
+ },
+ {
+  "n": 35,
+  "id": "35_nounderstand",
+  "t": 54.37,
+  "dur": 1.37,
+  "line": "I never understood it.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 36,
+  "id": "36_carrying",
+  "t": 55.73,
+  "dur": 1.17,
+  "line": "I just kept carrying.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 37,
+  "id": "37_stopped",
+  "t": 56.9,
+  "dur": 2.67,
+  "line": "Then came the summer the rain stopped.",
+  "look": "DAY_SUN",
+  "set": "aerialKingdoms",
+  "camera": "very wide, push-in 16 %"
+ },
+ {
+  "n": 38,
+  "id": "38_forty",
+  "t": 59.57,
+  "dur": 0.97,
+  "line": "Forty days.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 19 %"
+ },
+ {
+  "n": 39,
+  "id": "39_noclouds",
+  "t": 60.53,
+  "dur": 1.03,
+  "line": "No clouds.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 13 %"
+ },
+ {
+  "n": 40,
+  "id": "40_notonme",
+  "t": 61.57,
+  "dur": 1.27,
+  "line": "Not even on me.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 41,
+  "id": "41_fields",
+  "t": 62.83,
+  "dur": 1.4,
+  "line": "The fields went brown.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 24 %"
+ },
+ {
+  "n": 42,
+  "id": "42_river",
+  "t": 64.23,
+  "dur": 1.5,
+  "line": "And the river, the river only",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 43,
+  "id": "43_river",
+  "t": 65.73,
+  "dur": 2.23,
+  "line": "fills when rain falls on somebody.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 44,
+  "id": "44_drysky",
+  "t": 67.97,
+  "dur": 1.53,
+  "line": "Dry sky, dry river.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "wide, push-in 19 %"
+ },
+ {
+  "n": 45,
+  "id": "45_dryriver",
+  "t": 69.5,
+  "dur": 2.2,
+  "line": "Dry river, no water for anyone.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "wide, push-in 23 %"
+ },
+ {
+  "n": 46,
+  "id": "46_confess",
+  "t": 71.7,
+  "dur": 2.3,
+  "line": "The mayor said he would confess something.",
+  "look": "DAY_SUN",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 47,
+  "id": "47_square",
+  "t": 74,
+  "dur": 1.93,
+  "line": "He stood in the square all morning.",
+  "look": "DAY_SUN",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 23 %"
+ },
+ {
+  "n": 48,
+  "id": "48_nothing",
+  "t": 75.93,
+  "dur": 0.7,
+  "line": "Nothing.",
+  "look": "DAY_SUN",
+  "set": "tabletPlaza",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 49,
+  "id": "49_adarule",
+  "t": 76.63,
+  "dur": 1,
+  "line": "Ada broke a rule on",
+  "look": "DAY_SUN",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 50,
+  "id": "50_adarule",
+  "t": 77.63,
+  "dur": 2.37,
+  "line": "purpose, right in front of everyone.",
+  "look": "DAY_SUN",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 51,
+  "id": "51_stillnothing",
+  "t": 80,
+  "dur": 1,
+  "line": "Still nothing.",
+  "look": "DAY_SUN",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 20 %"
+ },
+ {
+  "n": 52,
+  "id": "52_bruno",
+  "t": 81,
+  "dur": 3.83,
+  "line": "Bruno, the biggest kid in town, carried buckets to the fields.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 53,
+  "id": "53_quit",
+  "t": 84.83,
+  "dur": 1.3,
+  "line": "Two trips and he quit.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 54,
+  "id": "54_understood2",
+  "t": 86.13,
+  "dur": 1.9,
+  "line": "That is when I understood.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 55,
+  "id": "55_onlyone",
+  "t": 88.03,
+  "dur": 1.77,
+  "line": "I was the only one still wet,",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 56,
+  "id": "56_onlyone",
+  "t": 89.8,
+  "dur": 2.17,
+  "line": "and I had never done one wrong thing.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 57,
+  "id": "57_notcrimes",
+  "t": 91.97,
+  "dur": 2.23,
+  "line": "The rain was not counting our crimes.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 58,
+  "id": "58_counting",
+  "t": 94.2,
+  "dur": 1.87,
+  "line": "It was counting what we carried.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 59,
+  "id": "59_mayorcoat",
+  "t": 96.07,
+  "dur": 1.57,
+  "line": "The mayor stayed dry because he",
+  "look": "DAY_SUN",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 60,
+  "id": "60_mayorcoat",
+  "t": 97.63,
+  "dur": 2.13,
+  "line": "carried nothing but his stiff coat.",
+  "look": "DAY_SUN",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 22 %"
+ },
+ {
+  "n": 61,
+  "id": "61_carried",
+  "t": 99.77,
+  "dur": 1.57,
+  "line": "I stayed wet because I carried",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 62,
+  "id": "62_carried",
+  "t": 101.33,
+  "dur": 2.7,
+  "line": "Jeb's secrets and never set them down.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 63,
+  "id": "63_walked",
+  "t": 104.03,
+  "dur": 2.13,
+  "line": "So I walked out to the dry riverbed.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 64,
+  "id": "64_outloud",
+  "t": 106.17,
+  "dur": 1.37,
+  "line": "I said it out loud.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 65,
+  "id": "65_notme",
+  "t": 107.53,
+  "dur": 1.13,
+  "line": "It was not me.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 66,
+  "id": "66_itwasjeb",
+  "t": 108.67,
+  "dur": 1,
+  "line": "It was Jeb.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 67,
+  "id": "67_onesec",
+  "t": 109.67,
+  "dur": 1.8,
+  "line": "For one second, nothing.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "wide, push-in 19 %"
+ },
+ {
+  "n": 68,
+  "id": "68_drip",
+  "t": 111.47,
+  "dur": 0.7,
+  "line": "Drip!",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 69,
+  "id": "69_drop",
+  "t": 112.17,
+  "dur": 0.93,
+  "line": "Then a drop.",
+  "look": "DUSK_MAGENTA",
+  "set": "waterStreet",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 70,
+  "id": "70_hundred",
+  "t": 113.1,
+  "dur": 0.67,
+  "line": "Then a hundred.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 71,
+  "id": "71_overjeb",
+  "t": 113.77,
+  "dur": 2.83,
+  "line": "Then the whole sky opened over Jeb's head,",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 72,
+  "id": "72_overjeb",
+  "t": 116.6,
+  "dur": 2.33,
+  "line": "and he got the cloud he earned all along.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 73,
+  "id": "73_intoriver",
+  "t": 118.93,
+  "dur": 1.5,
+  "line": "The rain ran into the river.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 74,
+  "id": "74_upupup",
+  "t": 120.43,
+  "dur": 2.47,
+  "line": "Up, up, up, the water climbed.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 75,
+  "id": "75_nowdrinks",
+  "t": 122.9,
+  "dur": 1.83,
+  "line": "Now the town drinks again, and",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "wide, push-in 24 %"
+ },
+ {
+  "n": 76,
+  "id": "76_jebwaters",
+  "t": 124.73,
+  "dur": 1.03,
+  "line": "Jeb waters the garden",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 77,
+  "id": "77_jebwaters",
+  "t": 125.77,
+  "dur": 1.7,
+  "line": "with his own little cloud.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 22 %"
+ },
+ {
+  "n": 78,
+  "id": "78_dryone",
+  "t": 127.47,
+  "dur": 1.97,
+  "line": "Nobody calls me Soggy anymore.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 79,
+  "id": "79_exceptjeb",
+  "t": 129.43,
+  "dur": 1.2,
+  "line": "Except Jeb.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 80,
+  "id": "80_callssoggy",
+  "t": 130.63,
+  "dur": 2.27,
+  "line": "Jeb calls me Soggy.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 26 %"
+ }
+]

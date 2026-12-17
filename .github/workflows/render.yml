@@ -1,0 +1,167 @@
+# Render the finished video on GitHub's own machines, split across parallel
+# workers, so nothing runs on your computer.
+#
+# Free on a PUBLIC repository (GitHub does not meter minutes there).
+# On a PRIVATE repository each worker counts against the 2,000 free
+# minutes/month, and 20 workers x 10 min already spends 200 of them.
+#
+# How to start it, once the repo is pushed:
+#   GitHub -> Actions tab -> "Render video" (left) -> "Run workflow".
+# The MP4 lands under that run's "Artifacts" section, and as a Summary link.
+#
+# Notes specific to this project:
+#   - The composition is "Final"; its input is projects/<project>/render.json.
+#   - The scenes are three.js/WebGL. GitHub runners have no GPU, so WebGL is
+#     drawn on the CPU (--gl=swangle) and is slower than your machine; that is
+#     why the video is split across many workers.
+#   - final.json is git-ignored; render.json (the same props, committed) is
+#     what the render reads.
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder under projects/ (contains render.json)"
+        required: true
+        default: rain-knows
+      chunks:
+        description: "Parallel workers (1-20). More = faster wall-clock, more minutes used."
+        required: true
+        default: "20"
+
+permissions:
+  contents: read
+
+env:
+  FORCE_COLOR: "0"
+  # CPU-only WebGL: SwiftShader-ANGLE is the backend that works headless.
+  GL: swangle
+  # A single heavy 3D frame may need a while on a CPU runner.
+  FRAME_TIMEOUT: "180000"
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.split.outputs.matrix }}
+      total: ${{ steps.split.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Split frames into chunks
+        id: split
+        env:
+          PROJECT: ${{ inputs.project }}
+          CHUNKS: ${{ inputs.chunks }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const props = JSON.parse(fs.readFileSync("projects/" + process.env.PROJECT + "/render.json", "utf8"));
+            const total = props.shots.shots.reduce((n, s) => n + s.frames, 0);
+            const want = Math.max(1, Math.min(20, Number(process.env.CHUNKS) || 1));
+            const n = Math.max(1, Math.min(want, Math.floor(total / 60)));
+            const per = Math.ceil(total / n);
+            const include = [];
+            for (let i = 0, start = 0; start < total; i++, start += per) {
+              include.push({ index: String(i).padStart(2, "0"), start, end: Math.min(total, start + per) - 1 });
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "matrix=" + JSON.stringify({ include }) + "\ntotal=" + total + "\n");
+            console.log(total + " frames -> " + include.length + " chunks");
+            console.table(include);
+          '
+
+  chunk:
+    name: Chunk ${{ matrix.index }} (${{ matrix.start }}-${{ matrix.end }})
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install Chrome libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            libnss3 libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libgbm1 \
+            libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 \
+            libxdamage1 libcups2t64 libpango-1.0-0 libcairo2 fonts-noto-color-emoji
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Render chunk
+        env:
+          PROJECT: ${{ inputs.project }}
+          RANGE: ${{ matrix.start }}-${{ matrix.end }}
+          INDEX: ${{ matrix.index }}
+        run: |
+          mkdir -p chunks
+          # --muted: the soundtrack is added once, whole, at the stitch step,
+          # so each chunk carries video only and the joins stay in sync.
+          npx remotion render Final "chunks/chunk-$INDEX.mp4" \
+            --props="projects/$PROJECT/render.json" \
+            --frames="$RANGE" --gl="$GL" --timeout="$FRAME_TIMEOUT" --muted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: chunks/*
+          retention-days: 1
+
+  stitch:
+    name: Stitch + deliver
+    needs: [plan, chunk]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+      - name: Join chunks and add the audio
+        env:
+          PROJECT: ${{ inputs.project }}
+          TOTAL: ${{ needs.plan.outputs.total }}
+        run: |
+          set -euo pipefail
+          ffmpeg() { npx remotion ffmpeg "$@"; }
+          ffprobe() { npx remotion ffprobe "$@"; }
+          for f in chunks/chunk-*.mp4; do echo "file '$PWD/$f'"; done | sort > list.txt
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i list.txt -c copy joined.mp4
+          AUDIO="public/$(node -e "console.log(JSON.parse(require('fs').readFileSync('projects/'+process.env.PROJECT+'/render.json','utf8')).audio)")"
+          echo "audio track: $AUDIO"
+          mkdir -p final
+          # Video is copied untouched; the whole mix is added as AAC. No -shortest:
+          # the picture holds for ~1 s of silence after the audio ends.
+          ffmpeg -hide_banner -loglevel error -y -i joined.mp4 -i "$AUDIO" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -movflags +faststart "final/$PROJECT.mp4"
+          frames=$(ffprobe -v error -select_streams v:0 -count_packets \
+            -show_entries stream=nb_read_packets -of default=nw=1:nk=1 "final/$PROJECT.mp4" | tr -dc 0-9)
+          echo "frames in output: $frames (expected $TOTAL)"
+          if [ "$frames" != "$TOTAL" ]; then echo "::error::Frame count mismatch"; exit 1; fi
+          ls -lh "final/$PROJECT.mp4"
+          {
+            echo "## Render ready"
+            echo
+            echo "- \`$PROJECT.mp4\` ($(du -m "final/$PROJECT.mp4" | cut -f1) MB), $TOTAL frames"
+            echo "- Download it from the **Artifacts** section below."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.project }}-video
+          path: final/*.mp4
+          retention-days: 30

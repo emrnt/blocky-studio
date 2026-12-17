@@ -1,0 +1,36 @@
+{
+  "narrator": { "skin": "#c98f66", "hair": { "style": "sidePart", "color": "#241b16" },
+                "outfit": { "torso": { "kind": "plain", "color": "#1f8f8f" },
+                            "sleeves": { "color": "#1f8f8f", "cuff": "#155f5f" },
+                            "legs": { "color": "#22303a", "shoes": "#3a2a1e" } } },
+
+  "jeb":      { "skin": "#d9a878", "hair": { "style": "curly", "color": "#6a3f22" },
+                "outfit": { "torso": { "kind": "plain", "color": "#4a9a3a" },
+                            "sleeves": { "color": "#4a9a3a", "length": 0.4 },
+                            "legs": { "color": "#2d4a2f", "length": 0.6, "shoes": "#f0e6d2" } } },
+
+  "ada":      { "skin": "#6b3f28", "hair": { "style": "ponytail", "color": "#1a1410" },
+                "outfit": { "torso": { "kind": "stripes", "color": "#8a3aa8", "color2": "#e8d0f0", "bands": 6 },
+                            "sleeves": { "color": "#8a3aa8" },
+                            "legs": { "color": "#2a1e30", "shoes": "#d8d0e0" } } },
+
+  "bruno":    { "skin": "#c08a5a", "hair": { "style": "spikyTop", "color": "#2a1a12" },
+                "outfit": { "torso": { "kind": "plaid", "color": "#b0452a", "color2": "#3a2018" },
+                            "sleeves": { "color": "#b0452a" },
+                            "legs": { "color": "#4a3a28", "length": 0.8, "shoes": "#2a2018" } } },
+
+  "dad":      { "skin": "#b07a50", "hair": { "style": "sidePart", "color": "#2a2018" },
+                "outfit": { "torso": { "kind": "plaid", "color": "#274a8a", "color2": "#16294f" },
+                            "sleeves": { "color": "#274a8a" },
+                            "legs": { "color": "#2a2f3a", "shoes": "#201a14" } } },
+
+  "nana":     { "skin": "#d8a888", "hair": { "style": "bun", "color": "#d8d4cc" },
+                "outfit": { "torso": { "kind": "stripes", "color": "#c85a7a", "color2": "#f0dce4", "bands": 5 },
+                            "sleeves": { "color": "#c85a7a" },
+                            "legs": { "color": "#5a4a52", "shoes": "#e8dccc" } } },
+
+  "mayor":    { "skin": "#e8c8a8", "hair": { "style": "bald", "color": "#6a5648" },
+                "outfit": { "torso": { "kind": "coat", "color": "#2a2a30", "trim": "#c8a030" },
+                            "sleeves": { "color": "#2a2a30" },
+                            "legs": { "color": "#1e1e24", "shoes": "#0e0e12" } } }
+}

@@ -1,0 +1,16 @@
+node_modules/
+out/
+.venv/
+__pycache__/
+*.pyc
+# public/audio/ IS tracked: the cloud render needs the voice-over/mix file.
+# Kept out of git: intermediate files rebuilt from source each time.
+projects/*/final.json
+projects/*/sheet.json
+projects/*/storyboard.json
+lab/target/target_sheet.jpg
+# cloud-render scratch dirs (should never appear locally, but just in case)
+chunks/
+final/
+joined.mp4
+list.txt
