@@ -9,6 +9,12 @@ projects/*/final.json
 projects/*/sheet.json
 projects/*/storyboard.json
 lab/target/target_sheet.jpg
+# raw voice-reference clips must never be committed (only the .enc form is);
+# a person's voice is cloning material, so keep it out of the public repo.
+voice/*.wav
+voice/*.mp3
+voice/*.m4a
+voice/*.flac
 # cloud-render scratch dirs (should never appear locally, but just in case)
 chunks/
 final/

@@ -53,12 +53,28 @@ jobs:
           python -m pip install --upgrade pip
           pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install coqui-tts
+      - name: Prepare reference
+        env:
+          KEY: ${{ secrets.VOICE_REF_KEY }}
+          REF_INPUT: ${{ inputs.ref }}
+        run: |
+          # An encrypted reference in the repo (voice/ref.wav.enc) takes priority and
+          # is decrypted with the VOICE_REF_KEY secret, so the raw voice clip is never
+          # committed and never appears in the public repo.
+          if [ -f voice/ref.wav.enc ]; then
+            if [ -z "$KEY" ]; then echo "::error::voice/ref.wav.enc exists but VOICE_REF_KEY secret is not set"; exit 1; fi
+            openssl enc -d -aes-256-cbc -pbkdf2 -in voice/ref.wav.enc -out /tmp/ref.wav -pass env:KEY
+            echo "REF=/tmp/ref.wav" >> "$GITHUB_ENV"
+            echo "using encrypted reference (decrypted to /tmp/ref.wav)"
+          else
+            echo "REF=$REF_INPUT" >> "$GITHUB_ENV"
+            echo "using reference from the repo: $REF_INPUT"
+          fi
       - name: Generate narration
         env:
           COQUI_TOS_AGREED: "1"
           HF_HOME: ${{ github.workspace }}/.hf
           PROJECT: ${{ inputs.project }}
-          REF: ${{ inputs.ref }}
           ENGINE: ${{ inputs.engine }}
           LANG: ${{ inputs.language }}
           MAXC: ${{ inputs.max_chars }}

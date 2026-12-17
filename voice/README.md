@@ -5,12 +5,18 @@ CPU runner and uploads the finished `narration.wav`.
 
 ## Use
 
-1. Put your reference clip here as `voice/ref.wav` (or any path you pass as `ref`).
-   - 10–30 s of clean speech, one speaker, little background noise.
-   - **Do not commit a clip of your own real voice to this public repo** unless you
-     are fine with it being public. Better: make this repo private, or store the
-     clip in a private repo and copy it in. The reference is the raw material for
-     cloning, so treat it as sensitive.
+1. Keep the reference clip **out of the public repo**. It is stored encrypted:
+   - 10–30 s of clean speech, one speaker, little background noise (5 s can work but a longer clip clones better).
+   - Encrypt it and store the key as a repo secret (raw `*.wav`/`*.mp3` here are git-ignored):
+
+     ```
+     openssl enc -aes-256-cbc -pbkdf2 -salt -in /path/to/sample.wav -out voice/ref.wav.enc -pass pass:<passphrase>
+     gh secret set VOICE_REF_KEY --body "<passphrase>"
+     ```
+
+   - The workflow decrypts `voice/ref.wav.enc` with `VOICE_REF_KEY` into `/tmp/ref.wav`;
+     only the encrypted blob is ever committed. To use a plain committed clip instead,
+     remove `voice/ref.wav.enc` and pass `-f ref=<path>`.
    - Only clone a voice you have the right to use.
 2. Run it: **Actions → Clone voice → Run workflow** (or `gh workflow run voice.yml`).
 3. Download the artifact `narration`, or:
