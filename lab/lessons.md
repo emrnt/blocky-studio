@@ -17,8 +17,10 @@ From the cloud render (2026-12-17, `rain-knows` finished 9 min 52 s on free GitH
   86 MB push failed with `RPC failed; HTTP 401 curl 22`, while a 1-file push succeeded — size, not auth.
 - **Pushing `.github/workflows/` needs the `workflow` token scope** (`gh auth refresh -s workflow`); without it GitHub
   rejects the push. `gh auth login` does not grant it by default.
-- Keep the repo **private**: public gets unlimited free minutes but exposes the story and voice-over. Private = 2,000
-  min/month and each parallel worker counts, so ~10 renders/month at `chunks=20`.
+- **The repo is public** (decision 2026-12-17): standard runners in a public repo are free and unlimited, so renders do
+  not touch the 2,000 min/month private allowance. Trade-off the user accepted: the story and voice-over are visible.
+  Minutes are metered per run by the repo's visibility, so a public-then-private flip never retro-charges past runs;
+  but art storage is only free while public, so download and delete artifacts (retention is 30 days for the video).
 
 From the user's sound pack (2026-11-21):
 - **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
