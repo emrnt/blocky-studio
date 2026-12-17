@@ -47,6 +47,10 @@ CPU runner and uploads the finished `narration.wav`.
    `render.json` (committed) is exactly `final.json` plus `"scale": 1`; `final.json`
    itself is git-ignored.
 
+   To skip the manual tighten on the next run, ask the cloner for the pace directly:
+   `gh workflow run voice.yml -f project=<project> -f max_chars=0 -f speed=1.23` — it
+   generates, then applies the same pitch-preserving `atempo` (~190 wpm from ~129).
+
 ## Known-good runner versions (why the workflow pins them)
 
 coqui-tts's metadata is loose, and the newest of each package does not fit together

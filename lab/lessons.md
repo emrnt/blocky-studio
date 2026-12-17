@@ -17,6 +17,9 @@ From the cloned voice (2026-12-17, `rain-knows` re-narrated with XTTS-v2 on free
 - **XTTS is ~129 wpm with 0.88 s median pauses** — much slower than the 188 wpm / 0.36 s target. Always run
   `voice_check.py`, then `tighten_pauses.py` (silence only), then `align.py` again. Evidence: 193.7 s -> 161.4 s,
   median pause 0.88 -> 0.48 s, loudest removed sample -48.7 dBFS (no speech lost).
+- **Tightening is not enough; pitch-preserving speed hits the target.** After tightening, `atempo=1.23` (or
+  `tts_clone.py --speed 1.23`, which the voice workflow exposes as `-f speed=1.23`) gave 131.2 s / **190 wpm** /
+  0.38 s pauses — `voice_check` clean, picture 3,954 frames = 2:12, matching the original length (run 50067895622).
 - **The reference clip is cloning material: keep it out of the repo.** Store `voice/ref.wav.enc`
   (openssl aes-256-cbc) and set the key as the `VOICE_REF_KEY` secret; `voice/*.wav` is git-ignored. Only clone
   a voice you have the right to use.
