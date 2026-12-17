@@ -39,6 +39,9 @@ env:
   GL: swangle
   # A single heavy 3D frame may need a while on a CPU runner.
   FRAME_TIMEOUT: "180000"
+  # Some runners briefly have no IPv6 route; prefer IPv4 so registry fetches
+  # do not fail with ENETUNREACH.
+  NODE_OPTIONS: "--dns-result-order=ipv4first"
 
 jobs:
   plan:
@@ -96,7 +99,7 @@ jobs:
             libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 \
             libxdamage1 libcups2t64 libpango-1.0-0 libcairo2 fonts-noto-color-emoji
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --no-audit --no-fund --fetch-retries=5 --fetch-retry-maxtimeout=60000
       - name: Render chunk
         env:
           PROJECT: ${{ inputs.project }}
@@ -126,7 +129,7 @@ jobs:
           node-version: "22"
           cache: npm
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --no-audit --no-fund --fetch-retries=5 --fetch-retry-maxtimeout=60000
       - uses: actions/download-artifact@v4
         with:
           pattern: chunk-*
