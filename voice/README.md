@@ -35,6 +35,21 @@ CPU runner and uploads the finished `narration.wav`.
        projects/<project>/words.json public/audio/<project>.wav --sounds projects/<project>/sounds.json
    ```
 
+## Known-good runner versions (why the workflow pins them)
+
+coqui-tts's metadata is loose, and the newest of each package does not fit together
+on the CPU runner. The workflow installs this set, verified working 2026-12-17
+(run `50056581620`, 19.6 s sample at 24 kHz):
+
+| Package | Pin | Why |
+|---|---|---|
+| `torch` / `torchaudio` | **2.8.0** | From 2.9, torchaudio loads audio via `torchcodec`, which needs FFmpeg 7; the runner has FFmpeg 6, so torchcodec's `.so` fails to load. 2.8 loads audio natively. |
+| `transformers` | **4.57.6** | coqui-tts requires `>=4.57`; pinning the 4.57 line stops the newest transformers from outrunning torch 2.8 (`ImportError: TransformGetItemToIndex`). |
+| `six`, `inflect` | latest | coqui-tts does not declare them but imports them (`ModuleNotFoundError: six`). |
+| system | `ffmpeg`, `libsndfile1`, `espeak-ng` | audio IO and phonemisation. |
+
+Output is 24 kHz mono PCM; the normal pipeline resamples, so no change is needed there.
+
 ## Licence
 
 XTTS-v2 weights use the **Coqui Public Model License (non-commercial)**. For
