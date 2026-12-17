@@ -51,11 +51,14 @@ jobs:
       - name: Install torch (CPU) and XTTS
         run: |
           python -m pip install --upgrade pip
-          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          # coqui-tts pins transformers>=4.57, which needs a recent torch; let pip
+          # choose the newest consistent CPU pair rather than pinning an old torch.
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install coqui-tts
           # coqui-tts does not declare all of its runtime deps; six and inflect are
           # the usual missing ones at import time.
           pip install six inflect
+          python -c "import torch, transformers; print('torch', torch.__version__, '| transformers', transformers.__version__)"
       - name: Prepare reference
         env:
           KEY: ${{ secrets.VOICE_REF_KEY }}
