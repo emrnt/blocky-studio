@@ -7,6 +7,19 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From the cloud render (2026-12-17, `rain-knows` finished 9 min 52 s on free GitHub Actions):
+- **`.github/workflows/render.yml` renders the video on GitHub, not this machine.** Run it with
+  `gh workflow run render.yml -f project=<name> -f chunks=20`, then `gh run download --name <name>-video -D out/cloud`.
+  Evidence: run 50047887186, 3,987/3,987 frames, 720x960 h264 + aac, 64 MB, audio ends 1.08 s before the picture (the hold).
+- **Workers have no GPU: WebGL is software-drawn (`--gl=swangle`) and slower per frame than local.** Split into 20 chunks
+  (200 frames each at this length); that kept wall time ~10 min against ~20 min locally.
+- **A large first push needs `git config --global http.version HTTP/1.1` and `http.postBuffer 524288000`.** Without them an
+  86 MB push failed with `RPC failed; HTTP 401 curl 22`, while a 1-file push succeeded — size, not auth.
+- **Pushing `.github/workflows/` needs the `workflow` token scope** (`gh auth refresh -s workflow`); without it GitHub
+  rejects the push. `gh auth login` does not grant it by default.
+- Keep the repo **private**: public gets unlimited free minutes but exposes the story and voice-over. Private = 2,000
+  min/month and each parallel worker counts, so ~10 renders/month at `chunks=20`.
+
 From the user's sound pack (2026-11-21):
 - **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
   whooshes on whips, risers ending on reveals (`lead` = the riser's length), `transition` on changes of place or time,
