@@ -1,6 +1,6 @@
 """Voice + music bed + sound effects, mixed to one file that stops dead at the end of speech.
 
-usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music.wav] [--sounds sounds.json] [--bed-db 7] [--sfx-dir sfx]
+usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music.wav] [--sounds sounds.json] [--bed-db 7] [--layer-db 16] [--sfx-dir sfx]
 
 - words.json comes from align.py (it holds the end of speech); sounds.json comes from build-video.ts.
 - Without --music, a plain pad (slow chords of sine partials) is synthesised as a stand-in.
@@ -15,7 +15,7 @@ import numpy as np, imageio_ffmpeg
 SR = 48000
 ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
-ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
+ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--layer-db", type=float, default=16.0, help="how far background layers (rain, fire) sit under the voice, in dB"); ap.add_argument("--sfx-dir", default="sfx")
 a = ap.parse_args()
 
 def load(path):
@@ -65,7 +65,7 @@ if a.sounds:
             if not os.path.exists(path): raise SystemExit(f"sound '{kind}': no such built-in sound and no file {path}")
             files[kind] = load(path)
         return files[kind]
-    ONE_SHOT_PEAK, LAYER_RMS = 0.30, 0.25 * 10 ** (-16 / 20)        # one-shots peak a little under the voice; layers sit 16 dB under it
+    ONE_SHOT_PEAK, LAYER_RMS = 0.30, 0.25 * 10 ** (-a.layer_db / 20)   # one-shots peak a little under the voice; layers sit --layer-db under it
     for s in json.load(open(a.sounds, encoding="utf-8")):
         i0 = int(s["t"] * SR); g = 10 ** (s.get("gain", 0) / 20)
         if i0 >= n: continue                                         # nothing sounds after the dead stop
